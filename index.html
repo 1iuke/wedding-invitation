@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>刘可 &amp; 戈洪瑶 · 婚礼邀请函</title>
+  <meta name="description" content="谨定于 2027年1月23日 12:00 于唐河四季酒店举行婚宴，诚邀挚友亲朋共赴冬日暖约。" />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <!-- 微信 / 朋友圈 / Open Graph 分享卡片元信息 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://1iuke.github.io/wedding-invitation/" />
+  <meta property="og:title" content="刘可 &amp; 戈洪瑶 · 婚礼邀请函" />
+  <meta property="og:description" content="谨定于 2027年1月23日 12:00 于唐河四季酒店举行婚宴，诚邀挚友亲朋共赴冬日暖约。" />
+  <meta property="og:image" content="https://1iuke.github.io/wedding-invitation/assets/photos/hero.jpg" />
+  <meta itemprop="name" content="刘可 &amp; 戈洪瑶 · 婚礼邀请函" />
+  <meta itemprop="description" content="谨定于 2027年1月23日 12:00 于唐河四季酒店举行婚宴，诚邀挚友亲朋共赴冬日暖约。" />
+  <meta itemprop="image" content="https://1iuke.github.io/wedding-invitation/assets/photos/hero.jpg" />
+
+  <!-- 优雅衬线与法式手写字体（国内网络加载慢时将无缝降级至本地宋体与经典衬线体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 微信内置浏览器自动抓取分享缩略图隐藏节点 -->
+  <div class="wx-share-thumb" aria-hidden="true">
+    <img id="wx-share-img" src="assets/photos/hero.jpg" alt="" width="300" height="300" />
+  </div>
+
+  <!-- 桌面端柔光背景装饰 -->
+  <div class="desktop-ambient" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       火漆信封开场层（点击轻启请柬并优雅解锁背景音乐）
+       ========================================================= -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="开启婚礼请柬">
+    <div class="envelope-stage">
+      <p class="envelope-eyebrow" id="env-eyebrow">YOU ARE CORDIALLY INVITED</p>
+
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-inner-frame"></div>
+        <div class="envelope-flap" aria-hidden="true"></div>
+
+        <div class="envelope-content">
+          <span class="envelope-date-badge" id="env-date">2027 · 01 · 23</span>
+          <h1 class="envelope-names" id="env-names">刘可 <span class="amp">&amp;</span> 戈洪瑶</h1>
+          <p class="envelope-en-names" id="env-en-names">Liu Ke &amp; Ge Hongyao</p>
+        </div>
+
+        <button type="button" id="open-envelope-btn" class="wax-seal-btn" aria-label="轻启婚礼请柬并开启背景音乐">
+          <span class="wax-seal-ring" aria-hidden="true"></span>
+          <span class="wax-seal-monogram" id="env-monogram">L &amp; G</span>
+          <span class="wax-seal-label">轻启请柬</span>
+        </button>
+      </div>
+
+      <div class="envelope-footer-actions">
+        <p class="envelope-hint">轻触火漆印章 · 开启请柬与音乐</p>
+        <button type="button" id="open-silent-btn" class="text-link-btn">静音浏览</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       手机端全屏 / 桌面端精致 9:16 居中展示容器
+       ========================================================= -->
+  <div class="mobile-shell" id="app-shell">
+    <!-- 顶部浮动音乐控制 + 生成朋友圈海报按钮 -->
+    <div class="floating-controls" role="region" aria-label="快捷控制">
+      <button
+        type="button"
+        id="music-toggle-btn"
+        class="float-pill-btn music-btn"
+        aria-label="播放或暂停背景音乐"
+        aria-pressed="false"
+        title="背景音乐"
+      >
+        <span class="music-disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="poster-open-btn"
+        class="float-pill-btn poster-btn"
+        aria-label="生成微信朋友圈分享海报图"
+        title="生成朋友圈海报"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>发圈海报</span>
+      </button>
+    </div>
+
+    <main id="main-content" class="invitation-main">
+      <!-- 1. 法式奶油封面 HERO -->
+      <section class="section hero-section" aria-label="婚礼请柬封面">
+        <div class="hero-top-meta reveal">
+          <span class="en-tracking" id="hero-tagline">THE WEDDING CELEBRATION OF</span>
+        </div>
+
+        <div class="hero-arch-wrap reveal">
+          <div class="hero-arch-frame">
+            <img
+              id="hero-photo"
+              src="assets/photos/hero.jpg"
+              alt="新人婚礼封面主图"
+              class="hero-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="hero-photo-scrim" aria-hidden="true"></div>
+          </div>
+          <!-- 角落法式极细星芒装饰 -->
+          <svg class="corner-star corner-star-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z" fill="currentColor" />
+          </svg>
+          <svg class="corner-star corner-star-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="hero-typography reveal">
+          <p class="hero-script" id="hero-en-names">Liu Ke &amp; Ge Hongyao</p>
+          <h2 class="hero-cn-names" id="hero-cn-names">
+            <span>刘可</span>
+            <span class="hero-amp" aria-hidden="true">&amp;</span>
+            <span>戈洪瑶</span>
+          </h2>
+          <p class="hero-poetic" id="hero-poetic">从心动到白首，想把这天最温柔的时光与你分享</p>
+
+          <div class="hero-date-strip">
+            <span class="hairline" aria-hidden="true"></span>
+            <div class="hero-date-text">
+              <strong id="hero-date-dot">2027 · 01 · 23</strong>
+              <span id="hero-city">南阳唐河 · TANGHE</span>
+            </div>
+            <span class="hairline" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <a href="#invitation-letter" class="scroll-cue" aria-label="向下滑动阅读邀请函">
+          <span>SCROLL</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- 2. 诚挚邀请 & 婚礼倒计时 -->
+      <section id="invitation-letter" class="section letter-section" aria-labelledby="letter-heading">
+        <div class="botanical-divider reveal" aria-hidden="true">
+          <svg viewBox="0 0 180 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 16H74M106 16H170" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.55" />
+            <path d="M90 6C87 11 83 14 78 16C83 18 87 21 90 26C93 21 97 18 102 16C97 14 93 11 90 6Z" stroke="currentColor" stroke-width="1" />
+            <circle cx="90" cy="16" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="section-header reveal">
+          <span class="section-en">INVITATION</span>
+          <h2 id="letter-heading" class="section-cn">诚挚邀约</h2>
+        </div>
+
+        <article class="cream-card letter-card reveal">
+          <p class="letter-salutation" id="letter-salutation">致亲爱的挚友与家人：</p>
+          <div id="letter-paragraphs" class="letter-body"></div>
+          <div class="letter-date-summary">
+            <p class="letter-date-main" id="letter-date-cn">2027年1月23日（星期六）中午 12:00</p>
+            <p class="letter-date-lunar" id="letter-date-lunar">农历丙午年腊月十六 · 佳期如许</p>
+          </div>
+          <p class="letter-signature" id="letter-signature">新郎 刘可 · 新娘 戈洪瑶 敬邀</p>
+        </article>
+
+        <!-- 婚礼倒计时 -->
+        <div class="countdown-block reveal" aria-label="婚礼倒计时">
+          <p class="countdown-label" id="countdown-caption">距离我们的幸福时刻还有</p>
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-unit">天 DAYS</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit">时 HRS</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-mins">00</span>
+              <span class="countdown-unit">分 MIN</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-secs">00</span>
+              <span class="countdown-unit">秒 SEC</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 爱意画廊 / 婚纱照展示 -->
+      <section id="gallery-section" class="section gallery-section" aria-labelledby="gallery-heading">
+        <div class="section-header reveal">
+          <span class="section-en">OUR MOMENTS</span>
+          <h2 id="gallery-heading" class="section-cn">爱意定格</h2>
+          <p class="section-sub">轻触照片可全屏欣赏每一帧温柔瞬间</p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-editorial"></div>
+      </section>
+
+      <!-- 4. 婚礼当日流程 -->
+      <section id="timeline-section" class="section timeline-section" aria-labelledby="timeline-heading">
+        <div class="section-header reveal">
+          <span class="section-en">WEDDING SCHEDULE</span>
+          <h2 id="timeline-heading" class="section-cn">喜宴流程</h2>
+        </div>
+
+        <ol id="timeline-list" class="timeline-list"></ol>
+      </section>
+
+      <!-- 5. 婚礼地点 & 一键导航 -->
+      <section id="venue-section" class="section venue-section" aria-labelledby="venue-heading">
+        <div class="section-header reveal">
+          <span class="section-en">LOCATION &amp; GUIDE</span>
+          <h2 id="venue-heading" class="section-cn">婚礼地点</h2>
+        </div>
+
+        <div class="cream-card venue-card reveal">
+          <!-- 法式手绘风极简地图插画卡 -->
+          <div class="venue-map-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg" class="venue-map-svg">
+              <rect width="360" height="156" fill="#F5EFE6" />
+              <path d="M-10 40 C 70 42, 130 22, 220 34 C 290 44, 330 26, 370 28" stroke="#E5D8C5" stroke-width="6" />
+              <path d="M-10 118 C 80 108, 160 132, 260 112 C 310 102, 340 114, 370 110" stroke="#E5D8C5" stroke-width="5" />
+              <path d="M84 -10 C 86 55, 102 105, 96 168" stroke="#EAE0D0" stroke-width="5" />
+              <path d="M248 -10 C 242 52, 258 108, 250 168" stroke="#EAE0D0" stroke-width="6" />
+              <path d="M168 -10 L176 168" stroke="#DFCDAE" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="174" cy="76" r="28" fill="#B8935A" fill-opacity="0.12" />
+              <circle cx="174" cy="76" r="16" fill="#B8935A" fill-opacity="0.2" />
+              <path d="M174 52C164.6 52 157 59.6 157 69C157 81.5 174 98 174 98C174 98 191 81.5 191 69C191 59.6 183.4 52 174 52Z" fill="#8F6A32" />
+              <circle cx="174" cy="69" r="5.5" fill="#FFFDF9" />
+            </svg>
+            <span class="venue-map-badge" id="venue-map-badge">唐河四季酒店</span>
+          </div>
+
+          <div class="venue-info">
+            <h3 class="venue-hotel" id="venue-hotel">唐河四季酒店</h3>
+            <p class="venue-hall" id="venue-hall">午宴喜筵 · 12:00 准时开席</p>
+            <p class="venue-address" id="venue-address">河南省南阳市唐河县四季酒店</p>
+          </div>
+
+          <div class="venue-actions">
+            <a id="nav-amap-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" stroke-linejoin="round" />
+              </svg>
+              <span>高德导航</span>
+            </a>
+            <a id="nav-bmap-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M12 21s-6-5.2-6-10.5a6 6 0 1 1 12 0C18 15.8 12 21 12 21z" />
+                <circle cx="12" cy="10.5" r="2" />
+              </svg>
+              <span>百度导航</span>
+            </a>
+            <button type="button" id="copy-address-btn" class="btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>复制地址</span>
+            </button>
+          </div>
+
+          <ul id="venue-tips" class="venue-tips"></ul>
+        </div>
+      </section>
+
+      <!-- 6. 赴宴回执 & 亲友祝福墙 -->
+      <section id="rsvp-section" class="section rsvp-section" aria-labelledby="rsvp-heading">
+        <div class="section-header reveal">
+          <span class="section-en">R.S.V.P &amp; WISHES</span>
+          <h2 id="rsvp-heading" class="section-cn">赴宴回执与祝福</h2>
+          <p class="section-sub" id="rsvp-deadline">请于 2027年1月15日 前回复，以便为您预留席位</p>
+        </div>
+
+        <form id="rsvp-form" class="cream-card rsvp-form reveal" novalidate>
+          <div class="form-group">
+            <label for="guest-name" class="form-label">您的姓名 <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="guest-name"
+              name="name"
+              class="form-input"
+              placeholder="请输入您的姓名或称呼"
+              autocomplete="name"
+              required
+            />
+            <p class="field-error" id="err-name" role="alert"></p>
+          </div>
+
+          <fieldset class="form-group fieldset-reset">
+            <legend class="form-label">是否赴约 <span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-pill-group">
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="attending" checked />
+                <span>欣然赴约</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="absent" />
+                <span>遗憾缺席，送上祝福</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-row-2" id="guest-count-row">
+            <div class="form-group">
+              <label for="guest-count" class="form-label">同行人数</label>
+              <select id="guest-count" name="guests" class="form-input form-select">
+                <option value="1">1 人出席</option>
+                <option value="2" selected>2 人同行</option>
+                <option value="3">3 人同行</option>
+                <option value="4">4 人同行</option>
+                <option value="5">5 人及以上</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guest-relation" class="form-label">与新人关系</label>
+              <select id="guest-relation" name="relation" class="form-input form-select">
+                <option value="挚友">挚友 / 同学</option>
+                <option value="男方亲友">新郎亲友</option>
+                <option value="女方亲友">新娘亲友</option>
+                <option value="同事">同事伙伴</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-diet" class="form-label">饮食备注（选填）</label>
+            <input
+              type="text"
+              id="guest-diet"
+              name="diet"
+              class="form-input"
+              placeholder="如：需要儿童座椅、素食或海鲜过敏"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-message" class="form-label">写给新人的祝福</label>
+            <textarea
+              id="guest-message"
+              name="message"
+              rows="3"
+              class="form-input form-textarea"
+              placeholder="留下一句温柔的祝福吧，将会展示在下方祝福墙～"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="rsvp-submit-btn">
+            <span>提交回执并送上祝福</span>
+          </button>
+
+          <div id="rsvp-success-box" class="rsvp-success-box" hidden aria-live="polite">
+            <p class="success-title">已收到您的回复，期待与您相见</p>
+            <p class="success-desc">您也可以一键复制回执，直接微信发给新人确认席位：</p>
+            <button type="button" id="copy-rsvp-btn" class="btn-secondary btn-full">复制微信回执文案</button>
+          </div>
+        </form>
+
+        <!-- 亲友祝福墙 -->
+        <div class="blessings-wrap reveal">
+          <div class="blessings-header">
+            <h3 class="blessings-title">亲友祝福墙</h3>
+            <span class="blessings-count" id="blessings-count">3 条祝福</span>
+          </div>
+          <ul id="blessings-list" class="blessings-list"></ul>
+        </div>
+      </section>
+
+      <!-- 7. 尾页致谢 & 分享海报入口 -->
+      <footer class="section footer-section reveal">
+        <div class="footer-monogram" id="footer-monogram">L &amp; G</div>
+        <p class="footer-quote">期待与你，共赴这场冬日暖约</p>
+        <p class="footer-date" id="footer-date">2027 · 01 · 23 · TANGHE</p>
+
+        <div class="footer-cta-row">
+          <button type="button" id="footer-poster-btn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>生成朋友圈分享海报</span>
+          </button>
+          <button type="button" id="back-to-top-btn" class="btn-ghost">返回顶部</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 照片大图预览 Lightbox -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="浏览婚纱照大图" hidden>
+    <div class="lightbox-container">
+      <button type="button" id="lightbox-close" class="modal-icon-btn lightbox-close" aria-label="关闭大图预览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="lightbox-media-wrap">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" class="modal-icon-btn" aria-label="上一张照片">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+          <button type="button" id="lightbox-next" class="modal-icon-btn" aria-label="下一张照片">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 朋友圈高清分享海报弹窗 -->
+  <div id="poster-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title" hidden>
+    <div class="poster-sheet">
+      <div class="poster-sheet-header">
+        <div>
+          <h3 id="poster-modal-title" class="poster-sheet-title">朋友圈高清分享海报</h3>
+          <p class="poster-sheet-sub">手机长按图片保存，或点击下方按钮下载原图（1080×1920）</p>
+        </div>
+        <button type="button" id="poster-close-btn" class="modal-icon-btn" aria-label="关闭海报弹窗">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="poster-preview-stage">
+        <img id="poster-preview-img" src="" alt="微信朋友圈婚礼请柬高清海报预览" class="poster-preview-img" />
+        <canvas id="poster-canvas" width="1080" height="1920" hidden></canvas>
+      </div>
+
+      <div class="poster-sheet-actions">
+        <button type="button" id="poster-download-btn" class="btn-primary btn-full">下载高清海报图 (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 可选自定义背景音乐 Audio 标签（由 wedding-config.js 动态赋值） -->
+  <audio id="bgm-audio" loop preload="none" playsinline></audio>
+
+  <script src="wedding-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
