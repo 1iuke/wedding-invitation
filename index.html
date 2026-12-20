@@ -472,8 +472,8 @@
   <!-- 全局轻提示 Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- 可选自定义背景音乐 Audio 标签（由 wedding-config.js 动态赋值） -->
-  <audio id="bgm-audio" loop preload="none" playsinline></audio>
+  <!-- 背景音乐 Audio 标签（由 wedding-config.js 动态赋值） -->
+  <audio id="bgm-audio" loop preload="auto" playsinline webkit-playsinline="true"></audio>
 
   <script src="wedding-config.js"></script>
   <script src="app.js"></script>

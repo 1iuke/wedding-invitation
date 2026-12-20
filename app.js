@@ -175,6 +175,8 @@
 
     if (CFG.music.src && audioEl) {
       audioEl.src = CFG.music.src;
+      audioEl.volume = 0.85;
+      audioEl.load();
     }
 
     function updateUi() {

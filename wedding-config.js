@@ -162,10 +162,8 @@ window.WEDDING_CONFIG = {
 
   // 背景音乐设置
   music: {
-    // 若放入自己的 MP3（例如 "assets/bgm.mp3"），将优先播放 MP3；
-    // 留空时自动启用内置温柔法式八音盒/钢琴轻音乐，无需外链、永不失效。
-    src: "",
-    title: "Clair de Lune · 奶油晨光",
+    src: "assets/bgm.mp3",
+    title: "A Thousand Years",
   },
 
   // 赴宴回执与祝福墙
